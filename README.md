@@ -1,5 +1,36 @@
 # 이재연 202630125
 
+## 11월19일(10주차)
+### 그래프구현(graph)
+
+1. 개념
+그래프(Graph)
+그래프는 정점(Vertex)과 간선(Edge)으로 구성된 자료구조입니다.
+정점(Vertex): 그래프에서 각각의 점
+간선(Edge): 정점과 정점을 연결하는 선
+
+2. 구현
+```py
+class graph:
+    def __init__(self, size):
+        self.SIZE = size
+        self.graph = [[0 for _ in range(size)] for _ in range(size)]
+
+G1 = graph(3)
+
+G1.graph[0][1] = 1
+G1.graph[1][0] = 1
+
+for row in G1.graph:
+    print(row)
+```
+결과
+```py
+[0, 1, 0]
+[1, 0, 0]
+[0, 0, 0]
+```
+
 ## 11월12일(9주차)
 ### 이진트리(Binary Tree) 자료구조의 구현
 

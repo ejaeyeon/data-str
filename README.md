@@ -1,5 +1,76 @@
 # 이재연 202630125
 
+## 12월3일(12주차)
+### 기본 정렬 알고리즘의 원리와 구현
+
+#### 개념
+1. 선택 정렬(Selection Sort)
+배열에서 가장 작은 값을 찾아 현재 위치의 값과 교환하면서 정렬하는 방법이다. 배열의 앞에서부터 순서대로 정렬해 나간다.
+2. 삽입 위치 찾기(Insertion Position)
+새로운 데이터를 정렬된 배열의 어느 위치에 넣어야 하는지 찾는 방법이다. 새 데이터보다 큰 첫 번째 값의 인덱스를 반환하며, 없으면 배열의 맨 뒤 위치를 반환한다.
+3. 삽입 정렬 (Insertion Sort)
+개념: 배열의 데이터를 하나씩 꺼내 이미 정렬된 배열의 알맞은 위치에 삽입하는 방법이다. 새로운 데이터를 삽입할 때마다 정렬된 상태를 유지한다.
+
+2.구현
+```py
+def selection_sort(arr):
+    for i in range(len(arr)-1):
+        min_idx = i
+
+        for j in range(i+1, len(arr)):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+
+    return arr
+
+arr = [5, 2, 9, 1, 15, 6]
+print(selection_sort(arr))
+```
+결과
+```py
+[1, 2, 5, 6, 9, 15]
+```
+구현
+```py
+def insertion_sort(arr, data):
+    find_index = 1
+
+    for i in range(0, len(arr)):
+        if arr[i] > data:
+            find_index = i
+            break
+
+    if find_index == 1:
+        return len(arr)
+
+    return find_index
+
+
+before = [31, 5, 19, 12, 15]
+after = []
+
+print("before:", before)
+
+for i in range(len(before)):
+    data = before[i]
+    index = insertion_sort(after, data)
+    after.insert(index, data)
+
+    print("after:", after)
+```
+결과
+```py
+before: [31, 5, 19, 12, 15]
+after: [31]
+after: [5, 31]
+after: [5, 19, 31]
+after: [5, 12, 19, 31]
+after: [5, 12, 15, 19, 31]
+```
+
+
 ## 11월26일(11주차)
 ### call_back구현
 

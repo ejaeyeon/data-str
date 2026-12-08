@@ -1,5 +1,47 @@
 # 이재연 202630125
 
+## 12월8일(13주차)
+### 정렬 알고리즘
+
+#### 개념
+퀵 정렬은 기준이 되는 값(Pivot)을 선택하고, 기준값보다 작은 데이터와 큰 데이터를 두 그룹으로 나누어 정렬하는 알고리즘입니다.
+1. 구현
+```py
+def quick_sort(arr):
+    n = len(arr)
+
+    if n <= 1:
+        return arr
+
+    pivot = arr[n // 2]
+    left = []
+    right = []
+
+    for num in arr:
+        if num < pivot:
+            left.append(num)
+        elif num > pivot:
+            right.append(num)
+
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+
+# 비정렬 데이터
+data = [64, 34, 25, 12, 22, 11, 90, 80, 76, 50]
+
+data_foo = data.copy()
+
+sorted_data = quick_sort(data_foo)
+
+print("before:", data)
+print("after:", sorted_data)
+```
+2. 결과
+```py
+before: [64, 34, 25, 12, 22, 11, 90, 80, 76, 50]
+after: [11, 12, 22, 25, 34, 50, 64, 76, 80, 90]
+```
+
 ## 12월3일(12주차)
 ### 기본 정렬 알고리즘의 원리와 구현
 
